@@ -91,3 +91,35 @@ func CleanTextMap[K comparable](values map[K]string) map[K]string {
 	}
 	return values
 }
+
+// Unique returns the items without repeats, in their order.
+func Unique[T comparable](list []T) []T {
+	var out []T
+	seen := make(map[T]bool, len(list))
+	for _, item := range list {
+		if !seen[item] {
+			seen[item] = true
+			out = append(out, item)
+		}
+	}
+	return out
+}
+
+// GroupBy groups the items by the key that of gives, keeping their order.
+func GroupBy[T any, K comparable](list []T, of func(T) K) map[K][]T {
+	out := make(map[K][]T)
+	for _, item := range list {
+		key := of(item)
+		out[key] = append(out[key], item)
+	}
+	return out
+}
+
+// KeyBy indexes the items by the key that of gives; the last one wins.
+func KeyBy[T any, K comparable](list []T, of func(T) K) map[K]T {
+	out := make(map[K]T, len(list))
+	for _, item := range list {
+		out[of(item)] = item
+	}
+	return out
+}
