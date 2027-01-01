@@ -30,6 +30,7 @@ user, found := slicesx.Find(users, func(u User) bool { return u.ID == id })
 
 tags = slicesx.AppendUnique(tags, "go", "cli")
 ids = slicesx.SortUnique(ids)
+ordered := slicesx.SortBy(users, func(u User) string { return u.Name })
 
 hosts := slicesx.CleanTexts([]string{" a.com ", "", "a.com"}) // ["a.com"]
 labels = slicesx.CleanTextMap(labels)
@@ -38,6 +39,7 @@ labels = slicesx.CleanTextMap(labels)
 A couple of things to keep in mind:
 
 - `SortUnique` sorts your slice in place, so use the returned value.
+- `SortBy` returns a new sorted slice without modifying the original.
 - `CleanTextMap` modifies your map, and returns `nil` if nothing is left in it.
 - `Map`, `Filter` and `CleanTexts` return `nil` when there's nothing to return.
 

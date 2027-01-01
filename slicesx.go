@@ -64,6 +64,15 @@ func SortUnique[T cmp.Ordered](values []T) []T {
 	return slices.Compact(values)
 }
 
+// SortBy returns a new slice sorted by the value that of gives.
+func SortBy[T any, K cmp.Ordered](list []T, of func(T) K) []T {
+	out := slices.Clone(list)
+	slices.SortFunc(out, func(a, b T) int {
+		return cmp.Compare(of(a), of(b))
+	})
+	return out
+}
+
 // CleanTexts trims the texts and drops the empty and the repeated ones, in their order.
 func CleanTexts(texts []string) []string {
 	var out []string
